@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174e3a">
+  <meta name="description" content="ProcurePulse is a student prototype for clearer agricultural procurement schedule updates.">
+  <title>ProcurePulse | Farmer Procurement Updates</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="ProcurePulse home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span><strong>ProcurePulse</strong><small>Procurement updates, made clearer</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="demo-pill"><span></span> Student demo · sample data</span>
+      <button class="icon-button" id="helpButton" type="button" aria-label="About this prototype">i</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="dashboard" type="button"><span aria-hidden="true">▦</span> Farmer dashboard</button>
+      <button class="nav-item" data-view="updates" type="button"><span aria-hidden="true">◷</span> All updates</button>
+      <p class="nav-label nav-label-spaced">MANAGE</p>
+      <button class="nav-item" data-view="admin" type="button"><span aria-hidden="true">＋</span> Centre updates</button>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✳</span>
+        <strong>Built for planning</strong>
+        <p>Check the latest demo schedule before planning a trip.</p>
+      </div>
+      <div class="sidebar-footer">Prototype v1.0 <span>•</span> No live centre connection</div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <section id="view-dashboard" class="view active-view" aria-labelledby="pageTitle">
+        <div class="page-heading">
+          <div><p class="eyebrow">FARMER VIEW <span class="slash">/</span> OVERVIEW</p><h1 id="pageTitle">Good morning. Plan your visit.</h1><p class="subheading">Check procurement windows and the latest centre updates in one place.</p></div>
+          <div class="date-chip"><span class="date-icon" aria-hidden="true">▣</span><span id="todayLabel">Today</span></div>
+        </div>
+
+        <div class="notice-banner" role="note">
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <div><strong>Demonstration data only</strong><p>These fictional records show how the dashboard could work. They are not official procurement schedules.</p></div>
+          <button class="banner-close" id="dismissNotice" type="button" aria-label="Dismiss notice">×</button>
+        </div>
+
+        <div class="stat-grid" aria-label="Schedule summary">
+          <article class="stat-card"><div class="stat-top"><span>Open windows</span><span class="stat-icon green" aria-hidden="true">▤</span></div><strong id="openCount">0</strong><small>Across demo centres</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Updated today</span><span class="stat-icon blue" aria-hidden="true">↻</span></div><strong id="todayCount">0</strong><small>Sample status updates</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Centres listed</span><span class="stat-icon amber" aria-hidden="true">⌖</span></div><strong id="centreCount">0</strong><small>Fictional demo locations</small></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">LATEST INFORMATION</p><h2>Procurement schedule</h2></div><button class="text-button" data-goto="updates" type="button">View all updates <span aria-hidden="true">→</span></button></div>
+        <div class="filter-row">
+          <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search by centre or crop</span><input id="searchInput" type="search" placeholder="Search centre or crop" autocomplete="off"></label>
+          <label class="select-wrap"><span class="sr-only">Filter by status</span><select id="statusFilter"><option value="all">All statuses</option><option value="Open">Open</option><option value="Delayed">Delayed</option><option value="Completed">Completed</option><option value="Scheduled">Scheduled</option></select></label>
+          <label class="select-wrap"><span class="sr-only">Filter by crop</span><select id="cropFilter"><option value="all">All crops</option></select></label>
+        </div>
+        <div class="updates-list" id="dashboardUpdates" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyState"><span aria-hidden="true">⌕</span><strong>No matching updates</strong><p>Try a different centre, crop, or status.</p></div>
+        <footer class="content-footer"><span>ProcurePulse is a student-built prototype.</span><a href="#about" id="aboutLink">How this demo works</a></footer>
+      </section>
+
+      <section id="view-updates" class="view" aria-labelledby="updatesTitle" hidden>
+        <div class="page-heading"><div><p class="eyebrow">FARMER VIEW <span class="slash">/</span> UPDATES</p><h1 id="updatesTitle">All procurement updates</h1><p class="subheading">Browse every sample schedule and status notice.</p></div></div>
+        <div class="notice-banner compact" role="note"><span class="notice-icon" aria-hidden="true">!</span><div><strong>Sample records</strong><p>Fictional information for a classroom demonstration.</p></div></div>
+        <div class="filter-row"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search by centre or crop</span><input id="searchInputAll" type="search" placeholder="Search centre or crop" autocomplete="off"></label><label class="select-wrap"><span class="sr-only">Filter by status</span><select id="statusFilterAll"><option value="all">All statuses</option><option>Open</option><option>Delayed</option><option>Completed</option><option>Scheduled</option></select></label></div>
+        <div class="updates-list" id="allUpdates"></div>
+        <div class="empty-state hidden" id="emptyStateAll"><span aria-hidden="true">⌕</span><strong>No matching updates</strong><p>Try a different search or status.</p></div>
+      </section>
+
+      <section id="view-admin" class="view" aria-labelledby="adminTitle" hidden>
+        <div class="page-heading"><div><p class="eyebrow">MANAGE <span class="slash">/</span> CENTRE UPDATES</p><h1 id="adminTitle">Post a schedule update</h1><p class="subheading">Add a sample procurement window to demonstrate the administrator workflow.</p></div></div>
+        <div class="notice-banner compact" role="note"><span class="notice-icon" aria-hidden="true">!</span><div><strong>Local demo only</strong><p>Updates are stored in this browser and are not sent to a real procurement centre or farmer.</p></div></div>
+        <div class="admin-layout">
+          <form id="updateForm" class="form-card">
+            <div class="form-card-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Update details</h2></div><span class="form-heading-icon" aria-hidden="true">＋</span></div>
+            <label class="field-label" for="centreName">Procurement centre <span>*</span></label><input id="centreName" name="centre" required maxlength="60" placeholder="e.g. Demo Centre North">
+            <div class="field-grid"><div><label class="field-label" for="cropName">Crop <span>*</span></label><input id="cropName" name="crop" required maxlength="40" placeholder="e.g. Wheat"></div><div><label class="field-label" for="updateStatus">Status <span>*</span></label><select id="updateStatus" name="status" required><option value="">Choose status</option><option>Open</option><option>Scheduled</option><option>Delayed</option><option>Completed</option></select></div></div>
+            <div class="field-grid"><div><label class="field-label" for="windowDate">Date <span>*</span></label><input id="windowDate" name="date" type="date" required></div><div><label class="field-label" for="windowTime">Time window <span>*</span></label><input id="windowTime" name="time" required maxlength="30" placeholder="e.g. 9:00 AM – 1:00 PM"></div></div>
+            <label class="field-label" for="updateMessage">Farmer-facing update <span>*</span></label><textarea id="updateMessage" name="message" rows="3" required maxlength="180" placeholder="Enter a short, clear update"></textarea>
+            <div class="form-actions"><button class="secondary-button" id="resetForm" type="reset">Clear form</button><button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Add sample update</button></div>
+            <p class="form-footnote"><span aria-hidden="true">ⓘ</span> Do not enter real personal or confidential information.</p>
+          </form>
+          <aside class="admin-side-card"><div class="side-illustration" aria-hidden="true"><span>▣</span><span>↗</span><span>◉</span></div><p class="eyebrow">HOW IT WORKS</p><h3>A simple information loop</h3><ol><li><span>1</span>Centre staff posts a schedule update.</li><li><span>2</span>Farmers search by centre or crop.</li><li><span>3</span>Clear status helps plan a visit.</li></ol><div class="side-divider"></div><p class="small-muted">The demo simulates this process locally. It does not send SMS or connect to government systems.</p></aside>
+        </div>
+        <div class="content-footer"><span>Sample updates stay in this browser.</span><button class="text-button" data-goto="dashboard" type="button">Return to farmer view <span aria-hidden="true">→</span></button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="aboutDialog" class="about-dialog"><button class="dialog-close" id="closeDialog" type="button" aria-label="Close">×</button><p class="eyebrow">ABOUT THIS PROJECT</p><h2>Clearer updates. Better planning.</h2><p>ProcurePulse is an educational prototype exploring how a simple digital noticeboard could make procurement schedules easier to find.</p><div class="dialog-callout"><strong>Demo limitations</strong><p>All initial records are fictional. This app has no official centre data, user accounts, location tracking, or live SMS integration.</p></div><button class="primary-button" id="gotIt" type="button">Got it</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
